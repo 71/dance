@@ -2776,7 +2776,8 @@
         "args": {
           "direction": 1,
           "by": "halfPage",
-          "shift": "jump"
+          "shift": "jump",
+          "scroll": true
         }
       },
       {
@@ -2786,7 +2787,8 @@
         "args": {
           "direction": 1,
           "by": "halfPage",
-          "shift": "jump"
+          "shift": "jump",
+          "scroll": true
         }
       },
       {
@@ -2816,7 +2818,8 @@
         "args": {
           "direction": -1,
           "by": "halfPage",
-          "shift": "jump"
+          "shift": "jump",
+          "scroll": true
         }
       },
       {
@@ -2826,7 +2829,8 @@
         "args": {
           "direction": -1,
           "by": "halfPage",
-          "shift": "jump"
+          "shift": "jump",
+          "scroll": true
         }
       },
       {
@@ -2846,7 +2850,8 @@
         "args": {
           "direction": 1,
           "by": "halfPage",
-          "shift": "extend"
+          "shift": "extend",
+          "scroll": true
         }
       },
       {
@@ -2866,7 +2871,8 @@
         "args": {
           "direction": -1,
           "by": "halfPage",
-          "shift": "extend"
+          "shift": "extend",
+          "scroll": true
         }
       },
       {

@@ -571,7 +571,7 @@ export const commands: Commands = function () {
     ),
     "dance.select.vertically": new CommandDescriptor(
       "dance.select.vertically",
-      (_, argument) => _.runAsync(async (_) => await select_vertically(_, _.selections, argument["avoidEol"], getRepetitions(_, argument), getDirection(argument), getShift(argument), argument["by"])),
+      (_, argument) => _.runAsync(async (_) => await select_vertically(_, _.selections, argument["avoidEol"], getRepetitions(_, argument), getDirection(argument), getShift(argument), argument["by"], argument["scroll"])),
       CommandDescriptor.Flags.RequiresActiveEditor,
     ),
     "dance.selectRegister": new CommandDescriptor(
