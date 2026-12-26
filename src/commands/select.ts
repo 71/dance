@@ -33,6 +33,7 @@ const preferredColumnsToken =
  *
  * @param avoidEol If `true`, selections will not select the line break
  *   character but will instead move to the last character.
+ * @param scroll Move the viewport with the primary cursor.
  *
  * #### Variants
  *
@@ -65,6 +66,7 @@ export function vertically(
   direction = Direction.Forward,
   shift = Shift.Select,
   by?: Argument<"page" | "halfPage">,
+  scroll: Argument<boolean> = false,
 ) {
   // Adjust repetitions if a `by` parameter is given.
   if (by !== undefined) {
@@ -217,6 +219,17 @@ export function vertically(
   }
 
   Selections.set(newSelections);
+
+  if (scroll && _.editor.visibleRanges.length > 0) {
+    // Move the viewport by the same distance as the primary cursor.
+    const moved = newSelections[0].active.line - selections[0].active.line,
+          first = apiFirstVisibleLine(_.editor),
+          last = apiLastVisibleLine(_.editor),
+          center = Lines.clamp(Math.ceil((first + last) / 2) + moved, document),
+          target = new vscode.Range(center, 0, center, 0);
+
+    _.editor.revealRange(target, vscode.TextEditorRevealType.InCenter);
+  }
 
   preferredColumnsState.expectedSelections = unsafeSelections(editorState.editor);
 }

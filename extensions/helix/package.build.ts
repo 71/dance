@@ -533,7 +533,12 @@ export const pkg = (modules: Builder.ParsedModule[]) => ({
             keybindings = modules
               .flatMap((module) => module.keybindings)
               .filter((keybinding) => ["core", "helix", undefined].includes(keybinding.category))
-              .map(({ category, ...kb }) => kb);
+              .map(({ category, ...kb }) => {
+                if (kb.command === "dance.select.vertically" && kb.args?.by === "halfPage") {
+                  kb.args = { ...kb.args, scroll: true };
+                }
+                return kb;
+              });
 
       for (const mode of ["normal", "select", "insert"]) {
         for (const keybind of keybindings) {
